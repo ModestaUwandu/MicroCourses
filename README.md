@@ -58,8 +58,22 @@ Example POST body:
 
 ### What you need
 
-- [Node.js](https://nodejs.org) (version 20 or newer)
-- A free [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register) account and cluster
+- [Node.js](https://nodejs.org) (version 20.19 or newer)
+- The `.env` file for the back-end (see below)
+
+### The .env file
+
+The back-end needs a file called `.env` inside the `backend` folder. It holds the MongoDB Atlas connection string, which includes the database username and password.
+
+- **For marking:** the `.env` file is already included in the `backend` folder of my submitted zip, so the database login is set up and nothing needs to be changed. The username and password are also listed in `HOW TO RUN.txt` in the zip.
+- **On GitHub:** the `.env` file is not uploaded, because it contains a password. To use your own database, copy `.env.example` to a new file called `.env` and fill in your own details:
+
+```
+PORT=5000
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/microcourses?retryWrites=true&w=majority
+```
+
+If the `.env` file is missing, the server stops with the message `MONGODB_URI not found`.
 
 ### 1. Set up the back-end
 
@@ -68,14 +82,7 @@ cd backend
 npm install
 ```
 
-Copy `.env.example` to a new file called `.env` and add your MongoDB Atlas connection string:
-
-```
-PORT=5000
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/microcourses?retryWrites=true&w=majority
-```
-
-Add the sample courses to the database (only needed once):
+The database already has the 6 sample courses. If you use your own empty database, add them with (only needed once):
 
 ```bash
 npm run seed
@@ -87,7 +94,7 @@ Start the server:
 npm run dev
 ```
 
-The API runs at http://localhost:5000 (try http://localhost:5000/courses).
+Wait until the terminal shows `Connected to MongoDB`. The API runs at http://localhost:5000 (try http://localhost:5000/courses).
 
 ### 2. Set up the front-end
 
