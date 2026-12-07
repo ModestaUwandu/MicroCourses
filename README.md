@@ -59,21 +59,32 @@ Example POST body:
 ### What you need
 
 - [Node.js](https://nodejs.org) (version 20.19 or newer)
-- The `.env` file for the back-end (see below)
+- The `backend/.env` file (see below)
 
-### The .env file
+### The .env file and database login
 
 The back-end needs a file called `.env` inside the `backend` folder. It holds the MongoDB Atlas connection string, which includes the database username and password.
 
-- **For marking:** the `.env` file is already included in the `backend` folder of my submitted zip, so the database login is set up and nothing needs to be changed. The username and password are also listed in `HOW TO RUN.txt` in the zip.
-- **On GitHub:** the `.env` file is not uploaded, because it contains a password. To use your own database, copy `.env.example` to a new file called `.env` and fill in your own details:
+**For marking:** the complete `backend/.env` file is included in both the Component 2 and Component 3 zips submitted through OpenLearning. If you start from this GitHub repository, copy that `.env` file into the `backend` folder. The password is not stored on GitHub for security.
+
+Database details:
+
+| | |
+|---|---|
+| Username | `marker` |
+| Password | in the `.env` file in the submitted zips (also sent by email) |
+| Cluster host | `cluster0.nb9kbam.mongodb.net` |
+| Database | `microcourses` |
+
+`backend/.env.example` shows the format with the real host and username:
 
 ```
 PORT=5000
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/microcourses?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://marker:<password>@cluster0.nb9kbam.mongodb.net/microcourses?retryWrites=true&w=majority
+CLIENT_ORIGIN=http://localhost:5173
 ```
 
-If the `.env` file is missing, the server stops with the message `MONGODB_URI not found`.
+The same steps are also in `HOW TO RUN.txt`. If the `.env` file is missing, the server stops with the message `MONGODB_URI not found`.
 
 ### 1. Set up the back-end
 

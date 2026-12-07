@@ -1,0 +1,30 @@
+MicroCourses - How to run (for marking)
+Student: Modesta Uwandu
+Course: Back-end Web Development (MERN stack)
+
+DATABASE LOGIN (MongoDB Atlas)
+  Username: marker
+  Cluster host: cluster0.nb9kbam.mongodb.net
+  Database: microcourses
+  The complete backend\.env file (with the password) is included in the
+  Component 2 and Component 3 zips submitted through OpenLearning.
+  Copy that .env file into the backend folder of this repository.
+  (The password is not stored on GitHub for security.)
+
+WHAT YOU NEED
+  Node.js version 20.19 or newer (check with: node -v)
+
+1. START THE BACK-END (terminal 1)
+   cd backend
+   npm install
+   npm run dev
+   Wait until it shows: Connected to MongoDB
+   Test it: open http://localhost:5000/courses in the browser (shows 6 courses as JSON)
+
+2. START THE FRONT-END (terminal 2)
+   cd frontend
+   npm install
+   npm run dev
+   Open http://localhost:5173 in the browser
+
+The database already has the 6 sample courses, so "npm run seed" is not needed.
